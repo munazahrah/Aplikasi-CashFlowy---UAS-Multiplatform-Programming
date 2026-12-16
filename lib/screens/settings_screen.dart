@@ -1,17 +1,18 @@
 import 'package:flutter/material.dart';
 import '../utils/shared_prefs_helper.dart';
-import '../main.dart'; // Mengambil global theme notifier
+import '../main.dart';
 
 class SettingsScreen extends StatefulWidget {
-  const SettingsScreen({Key? key}) : super(key: key);
+  const SettingsScreen({super.key});
 
   @override
-  _SettingsScreenState createState() => _SettingsScreenState();
+  State<SettingsScreen> createState() => _SettingsScreenState();
 }
 
 class _SettingsScreenState extends State<SettingsScreen> {
   final _nameController = TextEditingController();
   bool _isDarkMode = false;
+  bool _showReceiptPreview = true;
 
   @override
   void initState() {
@@ -22,17 +23,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Future<void> _loadSettings() async {
     String name = await SharedPrefsHelper.getUsername();
     bool isDark = await SharedPrefsHelper.getTheme();
+    bool showPreview = await SharedPrefsHelper.getShowReceiptPreview();
     setState(() {
       _nameController.text = name;
       _isDarkMode = isDark;
+      _showReceiptPreview = showPreview;
     });
   }
 
   Future<void> _saveName() async {
     await SharedPrefsHelper.setUsername(_nameController.text);
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Nama berhasil disimpan')),
-    );
+    if (!mounted) return;
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(const SnackBar(content: Text('Nama berhasil disimpan')));
   }
 
   void _toggleTheme(bool value) async {
@@ -40,8 +44,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
     setState(() {
       _isDarkMode = value;
     });
-    // Mengubah tema aplikasi secara global
     themeNotifier.value = value ? ThemeMode.dark : ThemeMode.light;
+  }
+
+  void _toggleReceiptPreview(bool value) async {
+    await SharedPrefsHelper.setShowReceiptPreview(value);
+    setState(() {
+      _showReceiptPreview = value;
+    });
   }
 
   @override
@@ -50,7 +60,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       appBar: AppBar(title: const Text('Pengaturan')),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
-        child: Column(
+        child: ListView(
           children: [
             TextField(
               controller: _nameController,
@@ -66,6 +76,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
               title: const Text('Mode Gelap (Dark Mode)'),
               value: _isDarkMode,
               onChanged: _toggleTheme,
+            ),
+            SwitchListTile(
+              title: const Text('Tampilkan Preview Struk di Riwayat'),
+              subtitle: const Text(
+                'Menampilkan thumbnail foto bukti pada daftar transaksi',
+              ),
+              value: _showReceiptPreview,
+              onChanged: _toggleReceiptPreview,
             ),
           ],
         ),

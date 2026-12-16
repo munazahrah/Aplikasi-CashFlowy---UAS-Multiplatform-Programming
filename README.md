@@ -1,59 +1,81 @@
-CashFlowy 💸
+# CashFlowy
 
-CashFlowy adalah aplikasi mobile pencatatan keuangan pribadi yang dirancang dengan antarmuka modern dan ringan, sangat cocok untuk mahasiswa atau anak muda yang ingin melacak arus kas harian mereka. Aplikasi ini berjalan 100% secara offline, mengimplementasikan konsep Asynchronous Programming, dan memanfaatkan dua teknik penyimpanan data lokal (Data Persistence).
+CashFlowy adalah aplikasi mobile untuk mencatat pemasukan dan pengeluaran pribadi beserta foto bukti transaksinya. Aplikasi ditujukan untuk mahasiswa dan anak muda, menyimpan seluruh data di perangkat, serta dapat digunakan tanpa login dan koneksi internet.
 
-Proyek ini dikembangkan untuk memenuhi tugas Ujian Tengah Semester (UTS) mata kuliah Pemrograman Multiplatform.
+Project ini dikembangkan untuk Ujian Akhir Semester (UAS) mata kuliah Pemrograman Multiplatform sebagai lanjutan dari aplikasi UTS.
 
-✨ Fitur Utama
+## Fitur Utama (UTS)
 
-📊 Dashboard Ringkasan: Menampilkan total saldo, pemasukan, dan pengeluaran bulan ini secara real-time.
+- **Dashboard ringkasan:** menampilkan total saldo, pemasukan, dan pengeluaran dari seluruh transaksi.
+- **Pencatatan transaksi:** menyimpan jenis, nominal, kategori, dan catatan.
+- **Riwayat transaksi:** menampilkan transaksi terbaru di urutan atas. Geser item untuk menghapus.
+- **Nama pengguna:** mengubah nama sapaan di dashboard.
+- **Mode terang dan gelap:** mengingat tema terakhir yang dipilih.
 
-📝 Pencatatan Transaksi: Catat arus kas masuk dan keluar dengan mudah beserta kategori dan catatan tambahan.
+## Fitur Tambahan (UAS)
 
-🕰️ Riwayat Transaksi: Pantau riwayat keuangan masa lalu dengan fitur swipe-to-delete untuk menghapus data.
+- **Foto dari kamera:** memotret bukti transaksi langsung dari form.
+- **Foto dari galeri:** memilih gambar bukti yang sudah ada di perangkat.
+- **Penanganan izin kamera:** menampilkan pesan saat izin ditolak dan mengarahkan ke pengaturan saat izin ditolak permanen.
+- **Preview foto:** menampilkan foto pada form sebelum transaksi disimpan.
+- **Bukti pada Riwayat:** menampilkan thumbnail, ikon struk, dan dialog detail berisi foto.
+- **Jumlah bukti transaksi:** ditampilkan pada dashboard.
+- **Pengaturan preview struk:** menampilkan atau menyembunyikan thumbnail pada Riwayat.
 
-🎨 Personalisasi Profil & Tema: Ganti nama sapaan pengguna dan beralih antara Mode Terang (Light Mode) dan Mode Gelap (Dark Mode).
+## Teknologi dan Package
 
-📶 Offline First: Tidak membutuhkan koneksi internet maupun proses login yang rumit.
+Aplikasi dibuat dengan Flutter 3.35.7 dan Dart (SDK minimal 3.9.2).
 
-🛠️ Teknologi & Package yang Digunakan
+| Package | Fungsi |
+| --- | --- |
+| sqflite | Menyimpan transaksi dan lokasi foto di SQLite |
+| shared_preferences | Menyimpan nama, tema, dan opsi preview struk |
+| path | Menyusun lokasi basis data dan nama berkas |
+| intl | Memformat Rupiah dan tanggal |
+| image_picker | Mengambil foto dari kamera atau galeri (UAS) |
+| permission_handler | Meminta dan memeriksa izin kamera (UAS) |
+| path_provider | Mendapatkan direktori penyimpanan foto (UAS) |
 
-Aplikasi ini dibangun menggunakan Flutter dan bahasa pemrograman Dart.
+## Struktur Folder
 
-Berikut adalah package pendukung yang digunakan:
+```text
+lib/
+|-- main.dart
+|-- database/db_helper.dart
+|-- models/transaction_model.dart
+|-- screens/
+|   |-- dashboard_screen.dart
+|   |-- history_screen.dart
+|   |-- input_screen.dart
+|   `-- settings_screen.dart
+`-- utils/shared_prefs_helper.dart
+```
 
-sqflite (^2.3.0) - Mengelola penyimpanan database lokal yang terstruktur untuk menyimpan ribuan data transaksi harian (Teknik Data Persistence 1).
+## Menjalankan Aplikasi
 
-shared_preferences (^2.2.2) - Menyimpan data key-value sederhana untuk mengingat preferensi nama pengguna dan status tema aplikasi (Teknik Data Persistence 2).
+Siapkan Flutter SDK dan perangkat Android minimal versi 7.0 (API 24).
 
-intl (^0.18.1) - Membantu proses formatting angka ke dalam format mata uang Rupiah (Rp) dan merapikan format tanggal.
+1. Clone repositori ini, lalu masuk ke folder project.
 
-path (^1.8.3) - Digunakan bersama SQLite untuk menentukan jalur/lokasi direktori database secara dinamis di berbagai perangkat genggam.
+   ```bash
+   git clone https://github.com/munazahrah/NAMA-REPO-UAS.git
+   cd NAMA-REPO-UAS
+   ```
 
-cupertino_icons (^1.0.6) - Ikon standar Material Design dan iOS.
+2. Unduh package.
 
-🚀 Langkah-langkah Menjalankan Aplikasi
+   ```bash
+   flutter pub get
+   ```
 
-Pastikan Anda sudah menginstal Flutter SDK di perangkat atau komputer Anda.
+3. Hubungkan perangkat atau nyalakan emulator, lalu jalankan aplikasi.
 
-Clone repositori ini ke komputer lokal Anda:
-git clone https://github.com/munazahrah/Aplikasi-CashFlowy---UTS-Multiplatfrom-Programming.git
+   ```bash
+   flutter run
+   ```
 
-Masuk ke dalam direktori project:
-cd cashflowy
+## Pengembang
 
-Unduh seluruh package / dependensi:
-flutter pub get
-
-
-Jalankan aplikasi di emulator atau perangkat fisik yang sudah terhubung:
-
-flutter run
-
-
-👨‍💻 Pengembang
-Dikembangkan oleh:
-Nama: Siti Munawaroh Yusminnu Zahrah
-NIM: 230605110198
-Mata Kuliah: MULTIPLATFROM PROGRAMMING
-Dibuat dengan menggunakan Flutter.
+- Nama: Siti Munawaroh Yusminnu Zahrah
+- NIM: 230605110198
+- Jurusan Teknik Informatika, UIN Maulana Malik Ibrahim Malang

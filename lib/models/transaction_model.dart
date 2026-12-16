@@ -5,6 +5,7 @@ class TransactionModel {
   String category;
   String date;
   String note;
+  String? imagePath; //Menyimpan path lokal foto bukti transaksi (UAS)
 
   TransactionModel({
     this.id,
@@ -13,6 +14,7 @@ class TransactionModel {
     required this.category,
     required this.date,
     this.note = '',
+    this.imagePath,
   });
 
   // Mengubah objek ke Map untuk disimpan di SQLite
@@ -24,6 +26,7 @@ class TransactionModel {
       'category': category,
       'date': date,
       'note': note,
+      'imagePath': imagePath,
     };
   }
 
@@ -36,6 +39,7 @@ class TransactionModel {
       category: map['category'],
       date: map['date'],
       note: map['note'],
+      imagePath: map['imagePath'],
     );
   }
 }

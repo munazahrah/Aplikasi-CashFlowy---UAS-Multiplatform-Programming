@@ -20,12 +20,13 @@ class DatabaseHelper {
 
     return await openDatabase(
       path,
-      version: 1,
+      version: 2,
       onCreate: _createDB,
+      onUpgrade: _upgradeDB,
     );
   }
 
-  Future _createDB(Database db, int version) async {
+  Future<void> _createDB(Database db, int version) async {
     await db.execute('''
       CREATE TABLE transactions(
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -33,31 +34,31 @@ class DatabaseHelper {
         amount REAL,
         category TEXT,
         date TEXT,
-        note TEXT
+        note TEXT,
+        imagePath TEXT
       )
     ''');
   }
 
-  // Create (Simpan)
+  Future<void> _upgradeDB(Database db, int oldVersion, int newVersion) async {
+    if (oldVersion < 2) {
+      await db.execute('ALTER TABLE transactions ADD COLUMN imagePath TEXT');
+    }
+  }
+
   Future<int> insertTransaction(TransactionModel transaction) async {
     final db = await instance.database;
     return await db.insert('transactions', transaction.toMap());
   }
 
-  // Read (Ambil Semua)
   Future<List<TransactionModel>> getTransactions() async {
     final db = await instance.database;
     final result = await db.query('transactions', orderBy: 'id DESC');
     return result.map((json) => TransactionModel.fromMap(json)).toList();
   }
 
-  // Delete (Hapus)
   Future<int> deleteTransaction(int id) async {
     final db = await instance.database;
-    return await db.delete(
-      'transactions',
-      where: 'id = ?',
-      whereArgs: [id],
-    );
+    return await db.delete('transactions', where: 'id = ?', whereArgs: [id]);
   }
 }
