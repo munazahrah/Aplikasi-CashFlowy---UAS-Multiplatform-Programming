@@ -58,8 +58,8 @@ Siapkan Flutter SDK dan perangkat Android minimal versi 7.0 (API 24).
 1. Clone repositori ini, lalu masuk ke folder project.
 
    ```bash
-   git clone https://github.com/munazahrah/NAMA-REPO-UAS.git
-   cd NAMA-REPO-UAS
+   git clone https://github.com/munazahrah/Aplikasi-CashFlowy---UAS-Multiplatform-Programming.git
+   cd cashflowy
    ```
 
 2. Unduh package.
