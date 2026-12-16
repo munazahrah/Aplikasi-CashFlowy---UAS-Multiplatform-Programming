@@ -1,42 +1,42 @@
 # CashFlowy
 
-CashFlowy adalah aplikasi mobile untuk mencatat pemasukan dan pengeluaran pribadi beserta foto bukti transaksinya. Aplikasi ditujukan untuk mahasiswa dan anak muda, menyimpan seluruh data di perangkat, serta dapat digunakan tanpa login dan koneksi internet.
+CashFlowy is a mobile application for recording personal income and expenses along with transaction receipt photos. Designed for students and young adults, it stores all data locally on the device and works completely offline without requiring login or an internet connection.
 
-Project ini dikembangkan untuk Ujian Akhir Semester (UAS) mata kuliah Pemrograman Multiplatform sebagai lanjutan dari aplikasi UTS.
+This project was developed for the Final Exam (UAS) of the Multiplatform Programming course as a continuation of the Midterm Exam (UTS) application.
 
-## Fitur Utama (UTS)
+## Core Features (Midterm / UTS)
 
-- **Dashboard ringkasan:** menampilkan total saldo, pemasukan, dan pengeluaran dari seluruh transaksi.
-- **Pencatatan transaksi:** menyimpan jenis, nominal, kategori, dan catatan.
-- **Riwayat transaksi:** menampilkan transaksi terbaru di urutan atas. Geser item untuk menghapus.
-- **Nama pengguna:** mengubah nama sapaan di dashboard.
-- **Mode terang dan gelap:** mengingat tema terakhir yang dipilih.
+- **Summary dashboard:** displays total balance, income, and expenses across all transactions.
+- **Transaction recording:** saves transaction type, amount, category, and notes.
+- **Transaction history:** displays the most recent transactions at the top. Swipe an item to delete it.
+- **Username customization:** changes the greeting name displayed on the dashboard.
+- **Light and dark mode:** remembers the last selected theme.
 
-## Fitur Tambahan (UAS)
+## Additional Features (Final Exam / UAS)
 
-- **Foto dari kamera:** memotret bukti transaksi langsung dari form.
-- **Foto dari galeri:** memilih gambar bukti yang sudah ada di perangkat.
-- **Penanganan izin kamera:** menampilkan pesan saat izin ditolak dan mengarahkan ke pengaturan saat izin ditolak permanen.
-- **Preview foto:** menampilkan foto pada form sebelum transaksi disimpan.
-- **Bukti pada Riwayat:** menampilkan thumbnail, ikon struk, dan dialog detail berisi foto.
-- **Jumlah bukti transaksi:** ditampilkan pada dashboard.
-- **Pengaturan preview struk:** menampilkan atau menyembunyikan thumbnail pada Riwayat.
+- **Camera capture:** takes a photo of the transaction receipt directly from the form.
+- **Gallery picker:** selects an existing receipt image from the device.
+- **Camera permission handling:** displays a message when permission is denied and redirects to app settings when permanently denied.
+- **Photo preview:** displays the selected photo on the form before saving the transaction.
+- **Receipts in History:** displays thumbnails, a receipt icon, and a detail dialog containing the full photo.
+- **Receipt count:** displays the total number of transactions with attached receipts on the dashboard.
+- **Receipt preview setting:** toggles the visibility of receipt thumbnails in the History screen.
 
-## Teknologi dan Package
+## Technologies & Packages
 
-Aplikasi dibuat dengan Flutter 3.35.7 dan Dart (SDK minimal 3.9.2).
+Built with Flutter 3.35.7 and Dart (minimum SDK 3.9.2).
 
-| Package | Fungsi |
+| Package | Purpose |
 | --- | --- |
-| sqflite | Menyimpan transaksi dan lokasi foto di SQLite |
-| shared_preferences | Menyimpan nama, tema, dan opsi preview struk |
-| path | Menyusun lokasi basis data dan nama berkas |
-| intl | Memformat Rupiah dan tanggal |
-| image_picker | Mengambil foto dari kamera atau galeri (UAS) |
-| permission_handler | Meminta dan memeriksa izin kamera (UAS) |
-| path_provider | Mendapatkan direktori penyimpanan foto (UAS) |
+| sqflite | Stores transactions and photo file paths in SQLite |
+| shared_preferences | Stores username, theme preference, and receipt preview option |
+| path | Constructs database paths and file names |
+| intl | Formats Indonesian Rupiah (IDR) currency and dates |
+| image_picker | Captures or picks photos from the camera or gallery (UAS) |
+| permission_handler | Requests and checks camera permissions (UAS) |
+| path_provider | Retrieves the local directory for persistent photo storage (UAS) |
 
-## Struktur Folder
+## Folder Structure
 
 ```text
 lib/
@@ -51,31 +51,31 @@ lib/
 `-- utils/shared_prefs_helper.dart
 ```
 
-## Menjalankan Aplikasi
+## Running the Application
 
-Siapkan Flutter SDK dan perangkat Android minimal versi 7.0 (API 24).
+Ensure you have the Flutter SDK installed and an Android device or emulator running at least Android 7.0 (API 24).
 
-1. Clone repositori ini, lalu masuk ke folder project.
+1. Clone this repository, then navigate into the project folder.
 
    ```bash
-   git clone https://github.com/munazahrah/Aplikasi-CashFlowy---UAS-Multiplatform-Programming.git
-   cd cashflowy
+   git clone [https://github.com/munazahrah/Aplikasi-CashFlowy---UAS-Multiplatform-Programming.git](https://github.com/munazahrah/Aplikasi-CashFlowy---UAS-Multiplatform-Programming.git)
+   cd Aplikasi-CashFlowy---UAS-Multiplatform-Programming
    ```
 
-2. Unduh package.
+2. Install dependencies.
 
    ```bash
    flutter pub get
    ```
 
-3. Hubungkan perangkat atau nyalakan emulator, lalu jalankan aplikasi.
+3. Connect a physical device or start an emulator, then run the app.
 
    ```bash
    flutter run
    ```
 
-## Pengembang
+## Developer
 
-- Nama: Siti Munawaroh Yusminnu Zahrah
-- NIM: 230605110198
-- Jurusan Teknik Informatika, UIN Maulana Malik Ibrahim Malang
+- **Name:** Siti Munawaroh Yusminnu Zahrah
+- **Student ID (NIM):** 230605110198
+- **Department:** Informatics Engineering, UIN Maulana Malik Ibrahim Malang
