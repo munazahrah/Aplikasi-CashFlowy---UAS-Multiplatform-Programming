@@ -58,7 +58,7 @@ Ensure you have the Flutter SDK installed and an Android device or emulator runn
 1. Clone this repository, then navigate into the project folder.
 
    ```bash
-   git clone [https://github.com/munazahrah/Aplikasi-CashFlowy---UAS-Multiplatform-Programming.git](https://github.com/munazahrah/Aplikasi-CashFlowy---UAS-Multiplatform-Programming.git)
+   git clone https://github.com/munazahrah/Aplikasi-CashFlowy---UAS-Multiplatform-Programming.git
    cd Aplikasi-CashFlowy---UAS-Multiplatform-Programming
    ```
 
